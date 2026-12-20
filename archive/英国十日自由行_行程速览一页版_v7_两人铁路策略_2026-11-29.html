@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英国自由行 2027-02-03～02-13｜执行速览 v7（2 人同行 · 火车预订策略）</title>
+<style>
+  :root{
+    --bg:#f6f5f2; --card:#ffffff; --ink:#1b1d22; --muted:#6b7280;
+    --line:#e5e3de; --navy:#1d3a6e; --red:#c8102e; --green:#2e7d5b;
+    --amber:#d9822b; --violet:#5b3f8f; --soft-blue:#eef2f9; --soft-red:#fdf0f2;
+    --soft-green:#edf6f1; --soft-amber:#fdf5ea; --soft-violet:#f2eefa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 22px 60px}
+  header{background:linear-gradient(120deg,#1d3a6e 0%,#2c5090 55%,#4a3a7a 100%);color:#fff;
+    border-radius:16px;padding:28px 30px;box-shadow:0 6px 24px rgba(29,58,110,.14)}
+  header .kicker{font-size:12px;letter-spacing:2px;opacity:.8;text-transform:uppercase}
+  header h1{margin:8px 0 6px;font-size:27px;letter-spacing:.5px}
+  header p{margin:0;opacity:.9;font-size:14px}
+  .badges{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:5px 12px;font-size:12px}
+  .badge.hi{background:rgba(255,255,255,.9);color:var(--navy);font-weight:700;border-color:transparent}
+  .badge.new{background:#e9ddfb;color:#4a2f80;font-weight:700;border-color:transparent}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin-top:18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+  h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+  h2 .num{display:inline-flex;width:24px;height:24px;border-radius:7px;background:var(--soft-blue);
+    color:var(--navy);font-size:12px;align-items:center;justify-content:center;font-weight:700}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .stage{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fcfcfb}
+  .stage .t{font-size:13px;font-weight:650}
+  .stage .d{font-size:11px;color:var(--muted);margin-top:3px}
+  .bar{height:6px;border-radius:4px;background:#eae8e3;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px}
+  .done{background:var(--green)} .part{background:var(--amber)} .todo{background:#d8d5cf}
+  .legs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}
+  .leg{flex:1;min-width:135px;border:1px solid #dfe6f2;background:var(--soft-blue);
+    border-radius:10px;padding:10px 13px;font-size:11.5px;color:#4a5570}
+  .leg b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
+  .leg.yk{background:var(--soft-amber);border-color:#f0dfc6;color:#7a5628}
+  .leg.yk b{color:var(--amber)}
+  .leg.trip{background:var(--soft-green);border-color:#cde7da;color:#3c6653}
+  .leg.trip b{color:var(--green)}
+  .leg.sleep{background:var(--soft-violet);border-color:#ddd2f2;color:#59457f}
+  .leg.sleep b{color:var(--violet)}
+  .leg.lon{background:var(--soft-red);border-color:#f3d3d9;color:#7d2b33}
+  .leg.lon b{color:var(--red)}
+  .tl{position:relative;padding-left:26px}
+  .tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .day{position:relative;margin-bottom:9px;background:#fcfcfb;border:1px solid var(--line);
+    border-radius:10px;padding:10px 13px;display:grid;grid-template-columns:64px 132px 1fr;gap:10px;align-items:center}
+  .day:before{content:"";position:absolute;left:-22px;top:50%;transform:translateY(-50%);
+    width:10px;height:10px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 3px var(--soft-blue)}
+  .day.london:before{background:var(--red);box-shadow:0 0 0 3px var(--soft-red)}
+  .day.trip:before{background:var(--green);box-shadow:0 0 0 3px var(--soft-green)}
+  .day.york:before{background:var(--amber);box-shadow:0 0 0 3px var(--soft-amber)}
+  .day.sleeper{background:var(--soft-violet);border-color:#ddd2f2}
+  .day.sleeper:before{background:var(--violet);box-shadow:0 0 0 3px var(--soft-violet)}
+  .day.depart{background:var(--soft-red);border-color:#f3d3d9}
+  .day.depart:before{background:var(--red);box-shadow:0 0 0 3px var(--soft-red)}
+  .day.hard{background:var(--soft-amber);border-color:#f0dfc6}
+  .day.hard:before{background:var(--amber);box-shadow:0 0 0 3px var(--soft-amber)}
+  .dnum{font-weight:700;color:var(--navy);font-size:13px;line-height:1.3}
+  .dnum small{display:block;font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap}
+  .city{font-size:12px;font-weight:600;color:#fff;background:var(--navy);border-radius:6px;
+    padding:3px 8px;justify-self:start;white-space:nowrap}
+  .day.london .city{background:var(--red)}
+  .day.trip .city{background:var(--green)}
+  .day.york .city{background:var(--amber)}
+  .day.hard .city{background:var(--amber)}
+  .day.sleeper .city{background:var(--violet)}
+  .day.depart .city{background:var(--muted)}
+  .desc{font-size:12.5px;color:#3d4149}
+  .desc small{color:var(--muted);display:block;font-size:11px;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{background:#f7f6f3;color:var(--muted);font-weight:600;text-align:left;
+    padding:9px 10px;border-bottom:1px solid var(--line);font-size:11.5px}
+  td{padding:9px 10px;border-bottom:1px solid #f0efec;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:600;white-space:nowrap}
+  .ok{background:var(--soft-green);color:var(--green)}
+  .miss{background:var(--soft-red);color:var(--red)}
+  .warn{background:var(--soft-amber);color:var(--amber)}
+  .na{background:#f0efec;color:var(--muted)}
+  .rec{background:var(--soft-blue);color:var(--navy)}
+  .cut{background:var(--soft-green);color:var(--green);text-decoration:line-through}
+  .brow{display:grid;grid-template-columns:130px 1fr 92px;gap:10px;align-items:center;margin-bottom:8px;font-size:12.5px}
+  .btrack{height:9px;background:#eeece7;border-radius:5px;overflow:hidden}
+  .btrack i{display:block;height:100%;background:linear-gradient(90deg,#2c5090,#1d3a6e);border-radius:5px}
+  .bval{text-align:right;color:var(--muted);font-size:11.5px}
+  .total{margin-top:14px;padding:12px 14px;border-radius:9px;background:var(--soft-blue);
+    font-size:13px;color:var(--navy);font-weight:600;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  ul{margin:8px 0 0;padding-left:18px;font-size:12.5px}
+  li{margin-bottom:6px}
+  .callout{margin-top:14px;background:var(--soft-amber);border-left:3px solid var(--amber);
+    border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px}
+  .callout.red{background:var(--soft-red);border-left-color:var(--red)}
+  .callout.green{background:var(--soft-green);border-left-color:var(--green)}
+  .callout.violet{background:var(--soft-violet);border-left-color:var(--violet)}
+  .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfcfb;font-size:12.5px}
+  .card b{display:block;color:var(--navy);font-size:13px;margin-bottom:5px}
+  .card.hot{background:var(--soft-red);border-color:#f3d3d9}
+  .card.hot b{color:var(--red)}
+  .card.slp{background:var(--soft-violet);border-color:#ddd2f2}
+  .card.slp b{color:var(--violet)}
+  .card.good{background:var(--soft-green);border-color:#cde7da}
+  .card.good b{color:var(--green)}
+  .card p{margin:0;color:#4a4f58}
+  .fixes{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;font-size:12px;color:#4a4f58}
+  .fixes b{color:var(--navy)}
+  footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+  @media(max-width:720px){
+    .stages{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3{grid-template-columns:1fr}
+    .day{grid-template-columns:64px 1fr;gap:6px}
+    .city,.desc{grid-column:2}
+    .leg{min-width:100%}
+    .brow{grid-template-columns:110px 1fr 80px}
+  }
+  @media print{
+    body{background:#fff}
+    section,header{box-shadow:none;break-inside:avoid}
+    .wrap{padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">UK · 3–13 FEB 2027 · EXECUTION PLAN · v7 · 2 TRAVELLERS</div>
+  <h1>英国自由行｜2027-02-03 → 02-13 执行速览</h1>
+  <p><b>2 人同行</b> · 11 天 10 晚 · 约克 1 晚 + 爱丁堡 3 晚 + <b>卧铺 1 晚</b> + 伦敦 5 晚 · 落地即北上、伦敦收尾｜距出发 <b>66 天</b>｜更新于 2026-11-29</p>
+  <div class="badges">
+    <span class="badge hi">✈ 2/3 06:40 落地 LGW</span>
+    <span class="badge new">🚄 落地当天直奔约克</span>
+    <span class="badge new">🌙 2/7 卧铺回伦敦</span>
+    <span class="badge hi">✈ 2/13 20:25 希思罗起飞</span>
+    <span class="badge">👥 2 人同行 · 全程火车</span>
+    <span class="badge">💰 原 ¥30,000 预算口径待确认</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>当前结构：约克前置、伦敦收尾；2 人同行</h2>
+  <p class="sub">城市和住宿顺序不变。本版新增双人铁路预订策略，并修正首日票规、2/4 与 2/13 执行错误。v6 及更早版本备份在 <code>_backup/</code>。</p>
+  <div class="stages">
+    <div class="stage"><div class="t">① 行程规划</div><div class="d">v7 执行修正版 ✅</div><div class="bar"><i class="done" style="width:100%"></i></div></div>
+    <div class="stage"><div class="t">② 签证材料</div><div class="d">约 4/10 项 · 只剩 2 天 🟡</div><div class="bar"><i class="part" style="width:40%"></i></div></div>
+    <div class="stage"><div class="t">③ 递签 / 出签</div><div class="d">窗口已开，未递交 ⬜</div><div class="bar"><i class="todo" style="width:0%"></i></div></div>
+    <div class="stage"><div class="t">④ 预订</div><div class="d">酒店 9 晚 + 卧铺改订 ⬜</div><div class="bar"><i class="todo" style="width:0%"></i></div></div>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card hot"><b>① 2/3 落地即北上</b><p>06:40 落地 → 08:15 出站 → Thameslink 45min 到 St Pancras → 步行到 King's Cross → <b>10:30 后 LNER 去约克</b>，约 12:30 就到，下午半个城。</p></div>
+    <div class="card slp"><b>② 卧铺改到 2/7 周日夜</b><p>爱丁堡 23:40 发、<b>2/8 07:15 抵伦敦</b>，把 2/8 整天留给伦敦。周六夜停运，周日夜正常。</p></div>
+    <div class="card good"><b>③ 伦敦 5 晚收尾</b><p>2/8–2/12 连住，两次日游都从伦敦往返；<b>2/13 行李存酒店</b>（免费），下午回来取，只坐一条地铁去希思罗。</p></div>
+  </div>
+  <div class="callout violet">🔁 <b>晚数与动线不变</b>：约克 1 + 爱丁堡 3 + 卧铺 1 + 伦敦 5 = 10 晚。普通火车改为按 <b>2 人 + Two Together Railcard</b> 查询，酒店和卧铺改为双人入住口径，预算需重算。</div>
+  <div class="callout red">⚠️ <b>唯一必须动手的既有订单</b>：如果你已按上一版订了 <b>2/12</b> 的卧铺，需要取消并改订 <b>2/7</b>（出发前 7 天可全退，现在改零损失）。</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>11 天 10 晚逐日时间线（v7 · 2 人同行）</h2>
+  <p class="sub"><span style="color:var(--amber)">橙 = 约克</span> · <span style="color:var(--navy)">蓝 = 爱丁堡</span> · <span style="color:var(--violet)">紫 = 卧铺</span> · <span style="color:var(--red)">红 = 伦敦</span> · <span style="color:var(--green)">绿 = 日游</span></p>
+  <div class="legs">
+    <div class="leg yk"><b>约克 1 晚（2/3）</b>落地当天直奔 · 1h47m · 下午半个城</div>
+    <div class="leg"><b>爱丁堡 3 晚（2/4–2/6）</b>2h30m · 城堡日 + 深度日 + 半天</div>
+    <div class="leg sleep"><b>🌙 卧铺 1 晚（2/7）</b>23:40 发 → 2/8 07:15 抵伦敦</div>
+    <div class="leg lon"><b>伦敦 5 晚（2/8–2/12）</b>连住 · 巴斯 + 牛津两次日游</div>
+  </div>
+  <div class="tl">
+    <div class="day hard"><div class="dnum">D1<small>2/3 周三</small></div><div class="city">约克 · 落地直奔</div><div class="desc"><b>06:40 落地 LGW</b> → Thameslink 45min → St Pancras → 步行到 King's Cross → <b>10:30–11:00 左右 LNER（首选 70min Flex）</b>→ 约克 → 大教堂、城墙、肉铺街<small>⚠️ Advance 误车后通常须重购；差价可接受时 Anytime 最稳。Thameslink 早班不能用 Two Together 折扣</small></div></div>
+    <div class="day"><div class="dnum">D2<small>2/4 周四</small></div><div class="city">爱丁堡 ①</div><div class="desc">上午约克早餐、古城短走 → 约 10:30 火车 <b>2h30m</b> → 抵爱丁堡先寄存行李 → 皇家英里、圣吉尔斯 → <b>卡尔顿山日落约 17:00</b><small>国家铁路博物馆 10:00 才开放，不与 10:30 火车同时安排；国家博物馆移至 2/7</small></div></div>
+    <div class="day"><div class="dnum">D3<small>2/5 周五 · 除夕</small></div><div class="city">爱丁堡 ②</div><div class="desc">爱丁堡城堡（预约上午）→ 荷里路德宫 → 王子街 → 迪恩村（趁天亮）<small>晚间可订一顿年夜饭；英国不过春节，但需提前订位</small></div></div>
+    <div class="day"><div class="dnum">D4<small>2/6 周六 · 初一</small></div><div class="city">爱丁堡 ③</div><div class="desc">天气好上 <b>亚瑟王座</b>；雨雪改苏格兰国家美术馆、作家博物馆、Victoria Street、<b>Leith</b><small>周六老城人多，餐馆建议预订；全天步行，不碰国铁</small></div></div>
+    <div class="day sleeper"><div class="dnum">D5<small>2/7 周日 · 初二</small></div><div class="city">🌙 卧铺</div><div class="desc"><b>10:00 退房 → 行李寄存</b> → 苏格兰国家博物馆、补漏 → 定时室内导览 + 晚餐 → <b>22:45 到 Waverley，参考 23:40 发车</b><small>按 2 人同一间 Classic / Club 查询，不买两间 Solo；Two Together 不打折包厢；时刻以订单为准</small></div></div>
+    <div class="day london"><div class="dnum">D6<small>2/8 周一 · 初三</small></div><div class="city">伦敦 ①</div><div class="desc"><b>07:15 抵 Euston</b> → 步行 10min 到酒店寄存行李 → 西敏寺、大本钟 → 圣詹姆斯公园、白金汉宫、南岸 → 15:00 入住<small>睡一晚就到，当天就是完整一天</small></div></div>
+    <div class="day trip"><div class="dnum">D7<small>2/9 周二</small></div><div class="city">巴斯 · 日游</div><div class="desc"><b>09:30 后</b> Paddington 出发 → 罗马浴场、巴斯修道院、普尔特尼桥、皇家新月楼 → 16:00–17:00 返伦敦<small>比较两张 Advance 与 Off-Peak / Super Off-Peak Return 的两人 Railcard 折后总价</small></div></div>
+    <div class="day london"><div class="dnum">D8<small>2/10 周三</small></div><div class="city">伦敦 ③</div><div class="desc">伦敦塔 → 塔桥 → 博罗市场 → 东区；晚间可选西区音乐剧<small>仅地铁/步行</small></div></div>
+    <div class="day trip"><div class="dnum">D9<small>2/11 周四</small></div><div class="city">牛津 · 日游</div><div class="desc"><b>09:30 后出发</b>，比较 GWR / Chiltern → 博德利图书馆、基督堂、拉德克里夫圆楼 → 下午回伦敦<small>比较 Advance 与 Off-Peak Day Return；短途价差小时优先灵活</small></div></div>
+    <div class="day london"><div class="dnum">D10<small>2/12 周五 · 初七</small></div><div class="city">伦敦 ⑤</div><div class="desc">白天 V&amp;A <b>或</b>自然历史博物馆 + 采购 → 傍晚利用<b>大英博物馆周五夜场</b><small>大英博物馆夜间安排仍须预约并核对 2027 年开放信息</small></div></div>
+    <div class="day depart"><div class="dnum">D11<small>2/13 周六 · 初八</small></div><div class="city">离境</div><div class="desc">退房 → <b>行李存酒店</b> → 考文特花园 / 国家美术馆 → 取行李 → <b>16:00 前往 King's Cross St Pancras 或 Russell Square，乘 Piccadilly line 直达希思罗</b> → <b>20:25 起飞</b><small>✅ Euston Square 没有 Piccadilly line；当天不乘国铁</small></div></div>
+  </div>
+  <div class="fixes"><b>明确不排</b>：湖区、高地 / 天空岛、巨石阵、温莎、科茨沃尔德、白崖、曼城 / 利物浦。巴斯、牛津为伦敦出发的当日往返。</div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>风险：主角换成 2/3，卧铺退居第二</h2>
+  <div class="grid2">
+    <div class="card hot"><b>🔴 2/3 落地即赶火车</b><p>首选 <b>10:30–11:00 左右的 70min Flex</b>，可在原订行程前后 70 分钟内乘有效 LNER 服务；若 Anytime 差价可接受，首日 Anytime 最稳。<br><b>注意</b>：Advance 改签须在原行程开始前，误车后通常须重购；70min Flex 也不覆盖长时间航班延误。</p></div>
+    <div class="card slp"><b>🌙 2/7 卧铺（次要）</b><p>周日夜正常运行（周六夜才停运）。周末工程可能影响西海岸线 → 出行前 1–2 周查 sleeper.scot 与 National Rail；<b>7 天前可全退</b>。停运兜底：2/8 早班 LNER / EDI→LHR 早班机 / 2/7 下午直接南下。</p></div>
+  </div>
+  <div class="callout green">✅ <b>2/13 出发日已无铁路风险</b>：伦敦酒店取行李后，从 King’s Cross St Pancras 或 Russell Square 乘 Piccadilly line 去希思罗，不乘国铁。</div>
+  <div class="callout">💡 <b>两处行李寄存</b>：2/3 约克站 / 酒店（15:00 入住前）、2/7 爱丁堡酒店或 Waverley 站内，各约 £10–15/件；<b>2/13 不用寄存</b>，存酒店免费。</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>两人火车预订策略：Railcard + 分线选票</h2>
+  <p class="sub">官方口径核查于 2026-11-29。价格以实时结算页为准；不要只看“起价”。</p>
+  <div class="grid3">
+    <div class="card good"><b>① Two Together £35 / 年</b><p>两位登记乘客合资格车票通常各减 <b>1/3</b>；游客可买电子卡，需两人照片。两人折前票款合计满 <b>£105</b> 即可抵回卡费。</p></div>
+    <div class="card hot"><b>② 工作日 09:30 前不能用</b><p>周一至周五 04:30–09:29 不可用；两人必须一起购票、全程同行并出示卡。地铁、contactless / Oyster 不打折。</p></div>
+    <div class="card slp"><b>③ 卧铺包厢不打折</b><p>Two Together 对 Caledonian Sleeper 仅折扣座位票，<b>不折扣 Classic / Club 房间</b>；两人查同一间房，不买两间 Solo。</p></div>
+  </div>
+  <table style="margin-top:16px">
+    <thead><tr><th>区段</th><th>推荐买法</th><th style="width:110px">Railcard</th></tr></thead>
+    <tbody>
+      <tr><td><b>2/3 LGW → St Pancras</b></td><td>Thameslink 普通票或各自 contactless，不按固定铁路联程卡点</td><td><span class="pill na">早班不适用</span></td></tr>
+      <tr><td><b>2/3 KX → 约克</b></td><td><b>首选 70min Flex</b>；Anytime 差价可接受则更稳；Advance 仅在能承担误车重购时选</td><td><span class="pill ok">09:30 后可用</span></td></tr>
+      <tr><td><b>2/4 约克 → 爱丁堡</b></td><td>固定后优先 Advance；比较 LNER / CrossCountry，两人同单并选相邻座位</td><td><span class="pill ok">✅</span></td></tr>
+      <tr><td><b>2/7 卧铺</b></td><td>sleeper.scot 查询 <b>2 人同一间 Classic / Club</b>；促销与 Railcard 不假设可叠加</td><td><span class="pill warn">仅座位票</span></td></tr>
+      <tr><td><b>2/9 伦敦 ↔ 巴斯</b></td><td>09:30 后出发；比较两张 Advance 与 Off-Peak / Super Off-Peak Return</td><td><span class="pill ok">✅</span></td></tr>
+      <tr><td><b>2/11 伦敦 ↔ 牛津</b></td><td>比较 GWR / Chiltern，再比较 Advance 与 Off-Peak Day Return；短途优先看总价和弹性</td><td><span class="pill ok">✅</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout red"><b>Advance 铁律</b>：全是单程、限指定车次；个人原因不可退。改签须在原行程开始前，通常 £10 + 差价；<b>误车后一般须重购</b>。70min Flex 也只有前后 70 分钟弹性。</div>
+  <div class="callout">💡 <b>渠道与拆票</b>：National Rail 查全网络，优先 LNER / GWR / Chiltern / sleeper.scot 官网出票。拆票合法但不一定省，列车必须实际停靠分段站；先用“Advance + Railcard”建立基准价，再计服务费比较。</div>
+  <div class="callout violet">🔴 <b>卧铺促销窗口</b>：若 GLEN25 结算仍可用，当前官方截止为英国时间 <b>2026-12-01 23:59</b>；2/7 在活动出行期内，但最终资格、余票和价格以官网为准。</div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>签证材料核对：4 项齐、4 项缺、2 项不适用</h2>
+  <p class="sub">依据桌面「英国签证」文件夹清单与实际文件清点。<b>住宿顺序已变，订酒店和填表都不能再用旧顺序。</b></p>
+  <table>
+    <thead><tr><th style="width:30px">#</th><th>清单项</th><th style="width:130px">本地情况</th><th style="width:74px">状态</th><th>下一步</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>护照所有页电子版</td><td>签证页/ 10 张图</td><td><span class="pill ok">✅ 齐</span></td><td>确认首页 + 全部盖章页无遗漏、无反光</td></tr>
+      <tr><td>2</td><td>旧护照（如有）</td><td>未见</td><td><span class="pill na">➖ 待定</span></td><td>有则务必补</td></tr>
+      <tr><td>3</td><td>身份证正反面</td><td>身份证/ 2 张图</td><td><span class="pill ok">✅ 齐</span></td><td>确认正反面各一张</td></tr>
+      <tr><td>4</td><td>户口本所有页</td><td>未见</td><td><span class="pill miss">❌ 缺</span></td><td>必补：首页、户主页、全部成员页</td></tr>
+      <tr><td>5</td><td>结婚证</td><td>未婚</td><td><span class="pill na">➖ 不适用</span></td><td>—</td></tr>
+      <tr><td>6</td><td>签字盖章的在职证明</td><td>未见</td><td><span class="pill miss">❌ 缺</span></td><td>准假日期须覆盖 <b>2027-02-03～02-13</b></td></tr>
+      <tr><td>7</td><td>盖章的营业执照复印件</td><td>未见</td><td><span class="pill miss">❌ 缺</span></td><td>赶在 2/5 春节放假前盖章</td></tr>
+      <tr><td>8</td><td>近半年银行流水</td><td>工行明细 PDF</td><td><span class="pill ok">✅ 齐</span></td><td>核对满 6 个月、余额约 5 万</td></tr>
+      <tr><td>9</td><td>资产证明（房/车/存款）</td><td>未见</td><td><span class="pill miss">❌ 缺</span></td><td>建议补，强化国内约束力</td></tr>
+      <tr><td>10</td><td>近一年社保证明</td><td>未见</td><td><span class="pill warn">⚠️ 建议</span></td><td>线上拉取即可</td></tr>
+    </tbody>
+  </table>
+  <div class="callout red">🛂 英签材料重点是在职、收入、资金来源与国内约束力。英文行程单可辅助说明；<strong>酒店、机票和卧铺订单不是 UKVI 统一规定的必交材料</strong>，不要为递签提前承担不可退改费用。两人分别申请并缴费，同行关系与行程口径保持一致。</div>
+  <div class="callout green">📝 申请表：<b>抵达 2027-02-03 / 离境 2027-02-13 / 11 天 10 晚 / 入境口岸 LGW / 2 人同行</b>。住宿四段 —— <b>York 3 Feb（1）· Edinburgh 4–6 Feb（3）· Caledonian Sleeper 7 Feb（1）· London 8–12 Feb（5）</b>；同行人栏不得再填 N/A。</div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>倒推时间表（今天 11/29 · 距出发 66 天）</h2>
+  <p class="sub">不再等统一放票日；按<b>两人 + Railcard</b>查询实时总价，首日优先控制误车风险。</p>
+  <table>
+    <thead><tr><th style="width:168px">真实日期</th><th>动作</th><th style="width:82px">紧急度</th></tr></thead>
+    <tbody>
+      <tr><td><b>2026-11-29 ～ 11-30</b></td><td>补齐 5 项材料；酒店按双人入住查询，可取消房型优先</td><td><span class="pill miss">🔴 立刻</span></td></tr>
+      <tr><td><b>2026-11-29 ～ 12-05</b></td><td><b>买 Two Together 电子卡</b>；比较并购入 2/3 弹性票、2/4 Advance；卧铺按 <b>2 人同房</b>查询</td><td><span class="pill miss">🔴 本周</span></td></tr>
+      <tr><td>2026-12 上旬</td><td>比较并购入 2/9 巴斯、2/11 牛津的 Advance 或 Off-Peak Return</td><td><span class="pill warn">🟠 顺手</span></td></tr>
+      <tr><td><b>2026-12-01 ～ 12-15</b></td><td>在线填表、缴 £135、预约并完成生物识别</td><td><span class="pill miss">🔴 建议</span></td></tr>
+      <tr><td>2026-12-16 ～ 12-31</td><td>⚠️ 圣诞假期，审理可能放缓，尽量别拖到这段</td><td><span class="pill warn">🟡 避开</span></td></tr>
+      <tr><td>2027-01-31</td><td><b>卧铺 7 天全退截止线</b>，此前可无损取消</td><td><span class="pill rec">记一笔</span></td></tr>
+      <tr><td>2027-01 中下旬</td><td>出签后确认机票、酒店、景点冬季时段；查 2/7 卧铺与 2/3 铁路公告</td><td><span class="pill rec">常规</span></td></tr>
+      <tr><td><b>2027-02-05 起</b></td><td>国内春节放假 9 天，需国内机构办的补件须在此前收尾</td><td><span class="pill miss">🔴 硬截止</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout">风险控制建议：先确定行程并查询可取消安排，不可退改的大额支出尽量放到出签后；<b>这不是 UKVI 要求必须预订酒店、机票或卧铺</b>。</div>
+</section>
+
+<section>
+  <h2><span class="num">7</span>双人预算状态与待确认</h2>
+  <div class="callout red">⚠️ <b>原 £1,590–2,570 / ¥1.5–2.4 万是单人历史估算，已不代表两人总预算。</b>两人可共享酒店房间和卧铺包厢，不能全部简单乘 2。待确认原 ¥30,000 是两人总额还是人均后，再按实时报价重算。</div>
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <p class="sub" style="margin-bottom:8px">待你确认 4 项</p>
+      <ul>
+        <li>① 同行人姓名（与护照一致）及两人关系</li>
+        <li>② 住宿档次与伦敦区域（建议 King's Cross / Bloomsbury）</li>
+        <li>③ 卧铺：查询 <b>2 人同一间 Classic / Club</b> 的实际总价</li>
+        <li>④ 原 ¥30,000 是两人总额还是人均；云端正文是否合并</li>
+      </ul>
+    </div>
+    <div>
+      <p class="sub" style="margin-bottom:8px">已确定，无需重议</p>
+      <ul>
+        <li>✅ <b>2 人同行</b></li>
+        <li>✅ 英国端到离港时刻与进出机场；航班号仍未提供</li>
+        <li>✅ <b>动线：约克前置 + 伦敦收尾</b></li>
+        <li>✅ 10 晚：约克 1 / 爱丁堡 3 / 卧铺 1 / 伦敦 5</li>
+      </ul>
+      <div class="callout green">🎫 <b>订票默认口径</b>：Two Together + 首日 70min Flex / Anytime + 2/4 Advance + 日游逐段比价 + 双人同房卧铺。</div>
+    </div>
+  </div>
+</section>
+
+<footer>英国自由行 · 2027-02-03～02-13 执行速览 <b>v7</b>（2 人同行 · 2026-11-29 更新，距出发 66 天）｜ 数据来源：用户提供、National Rail / LNER / Two Together Railcard / Caledonian Sleeper / TfL / gov.uk 官方口径 ｜ 详细版与英文行程单见同目录 Markdown ｜ v6 及更早版本备份于 _backup/</footer>
+</div>
+</body>
+</html>

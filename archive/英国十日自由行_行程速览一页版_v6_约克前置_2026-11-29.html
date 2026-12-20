@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英国自由行 2027-02-03～02-13｜定稿行程速览 v6（约克前置 · 伦敦收尾）</title>
+<style>
+  :root{
+    --bg:#f6f5f2; --card:#ffffff; --ink:#1b1d22; --muted:#6b7280;
+    --line:#e5e3de; --navy:#1d3a6e; --red:#c8102e; --green:#2e7d5b;
+    --amber:#d9822b; --violet:#5b3f8f; --soft-blue:#eef2f9; --soft-red:#fdf0f2;
+    --soft-green:#edf6f1; --soft-amber:#fdf5ea; --soft-violet:#f2eefa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding:32px 22px 60px}
+  header{background:linear-gradient(120deg,#1d3a6e 0%,#2c5090 55%,#4a3a7a 100%);color:#fff;
+    border-radius:16px;padding:28px 30px;box-shadow:0 6px 24px rgba(29,58,110,.14)}
+  header .kicker{font-size:12px;letter-spacing:2px;opacity:.8;text-transform:uppercase}
+  header h1{margin:8px 0 6px;font-size:27px;letter-spacing:.5px}
+  header p{margin:0;opacity:.9;font-size:14px}
+  .badges{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:5px 12px;font-size:12px}
+  .badge.hi{background:rgba(255,255,255,.9);color:var(--navy);font-weight:700;border-color:transparent}
+  .badge.new{background:#e9ddfb;color:#4a2f80;font-weight:700;border-color:transparent}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin-top:18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+  h2{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+  h2 .num{display:inline-flex;width:24px;height:24px;border-radius:7px;background:var(--soft-blue);
+    color:var(--navy);font-size:12px;align-items:center;justify-content:center;font-weight:700}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .stage{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fcfcfb}
+  .stage .t{font-size:13px;font-weight:650}
+  .stage .d{font-size:11px;color:var(--muted);margin-top:3px}
+  .bar{height:6px;border-radius:4px;background:#eae8e3;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px}
+  .done{background:var(--green)} .part{background:var(--amber)} .todo{background:#d8d5cf}
+  .legs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}
+  .leg{flex:1;min-width:135px;border:1px solid #dfe6f2;background:var(--soft-blue);
+    border-radius:10px;padding:10px 13px;font-size:11.5px;color:#4a5570}
+  .leg b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
+  .leg.yk{background:var(--soft-amber);border-color:#f0dfc6;color:#7a5628}
+  .leg.yk b{color:var(--amber)}
+  .leg.trip{background:var(--soft-green);border-color:#cde7da;color:#3c6653}
+  .leg.trip b{color:var(--green)}
+  .leg.sleep{background:var(--soft-violet);border-color:#ddd2f2;color:#59457f}
+  .leg.sleep b{color:var(--violet)}
+  .leg.lon{background:var(--soft-red);border-color:#f3d3d9;color:#7d2b33}
+  .leg.lon b{color:var(--red)}
+  .tl{position:relative;padding-left:26px}
+  .tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .day{position:relative;margin-bottom:9px;background:#fcfcfb;border:1px solid var(--line);
+    border-radius:10px;padding:10px 13px;display:grid;grid-template-columns:64px 132px 1fr;gap:10px;align-items:center}
+  .day:before{content:"";position:absolute;left:-22px;top:50%;transform:translateY(-50%);
+    width:10px;height:10px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 3px var(--soft-blue)}
+  .day.london:before{background:var(--red);box-shadow:0 0 0 3px var(--soft-red)}
+  .day.trip:before{background:var(--green);box-shadow:0 0 0 3px var(--soft-green)}
+  .day.york:before{background:var(--amber);box-shadow:0 0 0 3px var(--soft-amber)}
+  .day.sleeper{background:var(--soft-violet);border-color:#ddd2f2}
+  .day.sleeper:before{background:var(--violet);box-shadow:0 0 0 3px var(--soft-violet)}
+  .day.depart{background:var(--soft-red);border-color:#f3d3d9}
+  .day.depart:before{background:var(--red);box-shadow:0 0 0 3px var(--soft-red)}
+  .day.hard{background:var(--soft-amber);border-color:#f0dfc6}
+  .day.hard:before{background:var(--amber);box-shadow:0 0 0 3px var(--soft-amber)}
+  .dnum{font-weight:700;color:var(--navy);font-size:13px;line-height:1.3}
+  .dnum small{display:block;font-size:11px;color:var(--muted);font-weight:400;white-space:nowrap}
+  .city{font-size:12px;font-weight:600;color:#fff;background:var(--navy);border-radius:6px;
+    padding:3px 8px;justify-self:start;white-space:nowrap}
+  .day.london .city{background:var(--red)}
+  .day.trip .city{background:var(--green)}
+  .day.york .city{background:var(--amber)}
+  .day.hard .city{background:var(--amber)}
+  .day.sleeper .city{background:var(--violet)}
+  .day.depart .city{background:var(--muted)}
+  .desc{font-size:12.5px;color:#3d4149}
+  .desc small{color:var(--muted);display:block;font-size:11px;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{background:#f7f6f3;color:var(--muted);font-weight:600;text-align:left;
+    padding:9px 10px;border-bottom:1px solid var(--line);font-size:11.5px}
+  td{padding:9px 10px;border-bottom:1px solid #f0efec;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:600;white-space:nowrap}
+  .ok{background:var(--soft-green);color:var(--green)}
+  .miss{background:var(--soft-red);color:var(--red)}
+  .warn{background:var(--soft-amber);color:var(--amber)}
+  .na{background:#f0efec;color:var(--muted)}
+  .rec{background:var(--soft-blue);color:var(--navy)}
+  .cut{background:var(--soft-green);color:var(--green);text-decoration:line-through}
+  .brow{display:grid;grid-template-columns:130px 1fr 92px;gap:10px;align-items:center;margin-bottom:8px;font-size:12.5px}
+  .btrack{height:9px;background:#eeece7;border-radius:5px;overflow:hidden}
+  .btrack i{display:block;height:100%;background:linear-gradient(90deg,#2c5090,#1d3a6e);border-radius:5px}
+  .bval{text-align:right;color:var(--muted);font-size:11.5px}
+  .total{margin-top:14px;padding:12px 14px;border-radius:9px;background:var(--soft-blue);
+    font-size:13px;color:var(--navy);font-weight:600;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  ul{margin:8px 0 0;padding-left:18px;font-size:12.5px}
+  li{margin-bottom:6px}
+  .callout{margin-top:14px;background:var(--soft-amber);border-left:3px solid var(--amber);
+    border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px}
+  .callout.red{background:var(--soft-red);border-left-color:var(--red)}
+  .callout.green{background:var(--soft-green);border-left-color:var(--green)}
+  .callout.violet{background:var(--soft-violet);border-left-color:var(--violet)}
+  .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfcfb;font-size:12.5px}
+  .card b{display:block;color:var(--navy);font-size:13px;margin-bottom:5px}
+  .card.hot{background:var(--soft-red);border-color:#f3d3d9}
+  .card.hot b{color:var(--red)}
+  .card.slp{background:var(--soft-violet);border-color:#ddd2f2}
+  .card.slp b{color:var(--violet)}
+  .card.good{background:var(--soft-green);border-color:#cde7da}
+  .card.good b{color:var(--green)}
+  .card p{margin:0;color:#4a4f58}
+  .fixes{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;font-size:12px;color:#4a4f58}
+  .fixes b{color:var(--navy)}
+  footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+  @media(max-width:720px){
+    .stages{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3{grid-template-columns:1fr}
+    .day{grid-template-columns:64px 1fr;gap:6px}
+    .city,.desc{grid-column:2}
+    .leg{min-width:100%}
+    .brow{grid-template-columns:110px 1fr 80px}
+  }
+  @media print{
+    body{background:#fff}
+    section,header{box-shadow:none;break-inside:avoid}
+    .wrap{padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">UK · 3–13 FEB 2027 · FINAL ITINERARY · v6 · NORTH FIRST, LONDON LAST</div>
+  <h1>英国自由行｜2027-02-03 → 02-13 定稿行程</h1>
+  <p>11 天 10 晚 · 约克 1 晚 + 爱丁堡 3 晚 + <b>卧铺 1 晚</b> + 伦敦 5 晚 · 落地即北上、伦敦收尾 · 冬季版｜距出发 <b>67 天</b>｜更新于 2026-11-28</p>
+  <div class="badges">
+    <span class="badge hi">✈ 2/3 06:40 落地 LGW</span>
+    <span class="badge new">🚄 落地当天直奔约克</span>
+    <span class="badge new">🌙 2/7 卧铺回伦敦</span>
+    <span class="badge hi">✈ 2/13 20:25 希思罗起飞</span>
+    <span class="badge">👤 单人 · 全程火车</span>
+    <span class="badge">💰 预算 ¥30,000</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">1</span>本轮变化：约克前置、伦敦后置（结构性调整）</h2>
+  <p class="sub">按「落地后直接出发，伦敦回头再玩」重排。v1～v5 全部备份在 <code>_backup/</code>。</p>
+  <div class="stages">
+    <div class="stage"><div class="t">① 行程规划</div><div class="d">v6 动线定稿 ✅</div><div class="bar"><i class="done" style="width:100%"></i></div></div>
+    <div class="stage"><div class="t">② 签证材料</div><div class="d">约 4/10 项 · 只剩 2 天 🟡</div><div class="bar"><i class="part" style="width:40%"></i></div></div>
+    <div class="stage"><div class="t">③ 递签 / 出签</div><div class="d">窗口已开，未递交 ⬜</div><div class="bar"><i class="todo" style="width:0%"></i></div></div>
+    <div class="stage"><div class="t">④ 预订</div><div class="d">酒店 9 晚 + 卧铺改订 ⬜</div><div class="bar"><i class="todo" style="width:0%"></i></div></div>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card hot"><b>① 2/3 落地即北上</b><p>06:40 落地 → 08:15 出站 → Thameslink 45min 到 St Pancras → 步行到 King's Cross → <b>10:30 后 LNER 去约克</b>，约 12:30 就到，下午半个城。</p></div>
+    <div class="card slp"><b>② 卧铺改到 2/7 周日夜</b><p>爱丁堡 23:40 发、<b>2/8 07:15 抵伦敦</b>，把 2/8 整天留给伦敦。周六夜停运，周日夜正常。</p></div>
+    <div class="card good"><b>③ 伦敦 5 晚收尾</b><p>2/8–2/12 连住，两次日游都从伦敦往返；<b>2/13 行李存酒店</b>（免费），下午回来取，只坐一条地铁去希思罗。</p></div>
+  </div>
+  <div class="callout violet">🔁 <b>晚数没变，顺序全反</b>：约克 1 + 爱丁堡 3 + 卧铺 1 + 伦敦 5 = 10 晚。城际火车仍是 2 段 LNER + 1 段卧铺，换酒店仍是 2 次。预算几乎不变（伦敦少 1 晚 ↔ 爱丁堡多 1 晚）。</div>
+  <div class="callout red">⚠️ <b>唯一必须动手的既有订单</b>：如果你已按上一版订了 <b>2/12</b> 的卧铺，需要取消并改订 <b>2/7</b>（出发前 7 天可全退，现在改零损失）。</div>
+</section>
+
+<section>
+  <h2><span class="num">2</span>11 天 10 晚逐日时间线（v6 · 约克前置）</h2>
+  <p class="sub"><span style="color:var(--amber)">橙 = 约克</span> · <span style="color:var(--navy)">蓝 = 爱丁堡</span> · <span style="color:var(--violet)">紫 = 卧铺</span> · <span style="color:var(--red)">红 = 伦敦</span> · <span style="color:var(--green)">绿 = 日游</span></p>
+  <div class="legs">
+    <div class="leg yk"><b>约克 1 晚（2/3）</b>落地当天直奔 · 1h47m · 下午半个城</div>
+    <div class="leg"><b>爱丁堡 3 晚（2/4–2/6）</b>2h30m · 城堡日 + 深度日 + 半天</div>
+    <div class="leg sleep"><b>🌙 卧铺 1 晚（2/7）</b>23:40 发 → 2/8 07:15 抵伦敦</div>
+    <div class="leg lon"><b>伦敦 5 晚（2/8–2/12）</b>连住 · 巴斯 + 牛津两次日游</div>
+  </div>
+  <div class="tl">
+    <div class="day hard"><div class="dnum">D1<small>2/3 周三</small></div><div class="city">约克 · 落地直奔</div><div class="desc"><b>06:40 落地 LGW</b> → 08:15 出站 → Thameslink 45min → 09:10 St Pancras → 步行到 King's Cross → <b>10:30 后 LNER（1h47m）→ 约 12:30 抵约克</b> → 约克大教堂、城墙（趁天亮）、肉铺街<small>⚠️ 全天最硬：留 3h50m 缓冲；行李先寄车站或酒店（15:00 入住）；2 月日落约 16:50</small></div></div>
+    <div class="day"><div class="dnum">D2<small>2/4 周四</small></div><div class="city">爱丁堡 ①</div><div class="desc">上午约克补漏（<b>国家铁路博物馆</b>免费室内 / 贝蒂茶室）→ 约 10:30 火车 <b>2h30m</b> → 13:00 抵爱丁堡 → 皇家英里、圣吉尔斯、国家博物馆 → <b>卡尔顿山日落约 17:00</b><small>住爱丁堡</small></div></div>
+    <div class="day"><div class="dnum">D3<small>2/5 周五 · 除夕</small></div><div class="city">爱丁堡 ②</div><div class="desc">爱丁堡城堡（预约上午）→ 荷里路德宫 → 王子街 → 迪恩村（趁天亮）<small>晚间可订一顿年夜饭；英国不过春节，但需提前订位</small></div></div>
+    <div class="day"><div class="dnum">D4<small>2/6 周六 · 初一</small></div><div class="city">爱丁堡 ③</div><div class="desc">天气好上 <b>亚瑟王座</b>；雨雪改苏格兰国家美术馆、作家博物馆、Victoria Street、<b>Leith</b><small>周六老城人多，餐馆建议预订；全天步行，不碰国铁</small></div></div>
+    <div class="day sleeper"><div class="dnum">D5<small>2/7 周日 · 初二</small></div><div class="city">🌙 卧铺</div><div class="desc"><b>10:00 退房 → 行李寄存</b> → 白天补漏、采购 → 17:00 天黑后靠晚餐 + 室内去处耗到 22:30 → <b>22:45 到 Waverley，23:00 上车，23:40 发车</b><small>⚠️ 别拖箱逛一天（£10–15/件）；0–6°C，6 小时候车要安排去处；行李放包厢跟着你走</small></div></div>
+    <div class="day london"><div class="dnum">D6<small>2/8 周一 · 初三</small></div><div class="city">伦敦 ①</div><div class="desc"><b>07:15 抵 Euston</b> → 步行 10min 到酒店寄存行李 → 西敏寺、大本钟 → 圣詹姆斯公园、白金汉宫、南岸 → 15:00 入住<small>睡一晚就到，当天就是完整一天</small></div></div>
+    <div class="day trip"><div class="dnum">D7<small>2/9 周二</small></div><div class="city">巴斯 · 日游</div><div class="desc">08:30 Paddington 发车（GWR 1h25–1h50）→ 罗马浴场、巴斯修道院、普尔特尼桥、皇家新月楼 → 16:00 前后返伦敦<small>住同一家酒店，行李不动；不与巨石阵同日</small></div></div>
+    <div class="day london"><div class="dnum">D8<small>2/10 周三</small></div><div class="city">伦敦 ②</div><div class="desc">伦敦塔 → 塔桥 → 博罗市场 → 东区；晚间可选西区音乐剧<small>仅地铁/步行</small></div></div>
+    <div class="day trip"><div class="dnum">D9<small>2/11 周四</small></div><div class="city">牛津 · 日游</div><div class="desc">上午博德利图书馆、基督堂、拉德克里夫圆楼 → 下午回伦敦，半天机动 / 采购<small>单程约 1h；可换温莎半日、格林尼治或纯休整</small></div></div>
+    <div class="day london"><div class="dnum">D10<small>2/12 周五 · 初七</small></div><div class="city">伦敦 ③</div><div class="desc"><b>室内博物馆日</b>：大英博物馆 + V&amp;A / 自然历史博物馆 → 下午牛津街采购 → 晚间整理行李<small>最后完整一天，适合买东西</small></div></div>
+    <div class="day depart"><div class="dnum">D11<small>2/13 周六 · 初八</small></div><div class="city">离境</div><div class="desc">退房 → <b>行李存酒店</b> → 考文特花园 / 国家美术馆 → 14:30 回酒店取行李 → <b>16:00 Euston Square 坐 Piccadilly line 直达希思罗</b>（55–60min，£5.90）→ <b>20:25 起飞</b><small>✅ 当天零国铁；行李免费存酒店，不用车站付费寄存</small></div></div>
+  </div>
+  <div class="fixes"><b>明确不排</b>：湖区、高地 / 天空岛、巨石阵、温莎、科茨沃尔德、白崖、曼城 / 利物浦。巴斯、牛津为伦敦出发的当日往返。</div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>风险：主角换成 2/3，卧铺退居第二</h2>
+  <div class="grid2">
+    <div class="card hot"><b>🔴 2/3 落地即赶火车（新增最大风险）</b><p>06:40 落地 → 10:30 发车，缓冲 <b>3h50m</b>；正常入境 60–90min，净余量约 2 小时。<br><b>做法</b>：只订 <b>≥10:30</b> 的班次（别订 09:30）；误了可改签（£10 + 差价）或买 70min Flex；延误超 4 小时就当晚住伦敦、次日直奔爱丁堡，只损失约克 1 晚。</p></div>
+    <div class="card slp"><b>🌙 2/7 卧铺（次要）</b><p>周日夜正常运行（周六夜才停运）。周末工程可能影响西海岸线 → 出行前 1–2 周查 sleeper.scot 与 National Rail；<b>7 天前可全退</b>。停运兜底：2/8 早班 LNER / EDI→LHR 早班机 / 2/7 下午直接南下。</p></div>
+  </div>
+  <div class="callout green">✅ <b>2/13 出发日已无铁路风险</b>：07:15 落地伦敦后全程只需一条 Piccadilly line，行李在酒店，距起飞 13 小时。这是把伦敦放在最后的直接收益。</div>
+  <div class="callout">💡 <b>两处行李寄存</b>：2/3 约克站 / 酒店（15:00 入住前）、2/7 爱丁堡酒店或 Waverley 站内，各约 £10–15/件；<b>2/13 不用寄存</b>，存酒店免费。</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>签证材料核对：4 项齐、4 项缺、2 项不适用</h2>
+  <p class="sub">依据桌面「英国签证」文件夹清单与实际文件清点。<b>住宿顺序已变，订酒店和填表都不能再用旧顺序。</b></p>
+  <table>
+    <thead><tr><th style="width:30px">#</th><th>清单项</th><th style="width:130px">本地情况</th><th style="width:74px">状态</th><th>下一步</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>护照所有页电子版</td><td>签证页/ 10 张图</td><td><span class="pill ok">✅ 齐</span></td><td>确认首页 + 全部盖章页无遗漏、无反光</td></tr>
+      <tr><td>2</td><td>旧护照（如有）</td><td>未见</td><td><span class="pill na">➖ 待定</span></td><td>有则务必补</td></tr>
+      <tr><td>3</td><td>身份证正反面</td><td>身份证/ 2 张图</td><td><span class="pill ok">✅ 齐</span></td><td>确认正反面各一张</td></tr>
+      <tr><td>4</td><td>户口本所有页</td><td>未见</td><td><span class="pill miss">❌ 缺</span></td><td>必补：首页、户主页、全部成员页</td></tr>
+      <tr><td>5</td><td>结婚证</td><td>未婚</td><td><span class="pill na">➖ 不适用</span></td><td>—</td></tr>
+      <tr><td>6</td><td>签字盖章的在职证明</td><td>未见</td><td><span class="pill miss">❌ 缺</span></td><td>准假日期须覆盖 <b>2027-02-03～02-13</b></td></tr>
+      <tr><td>7</td><td>盖章的营业执照复印件</td><td>未见</td><td><span class="pill miss">❌ 缺</span></td><td>赶在 2/5 春节放假前盖章</td></tr>
+      <tr><td>8</td><td>近半年银行流水</td><td>工行明细 PDF</td><td><span class="pill ok">✅ 齐</span></td><td>核对满 6 个月、余额约 5 万</td></tr>
+      <tr><td>9</td><td>资产证明（房/车/存款）</td><td>未见</td><td><span class="pill miss">❌ 缺</span></td><td>建议补，强化国内约束力</td></tr>
+      <tr><td>10</td><td>近一年社保证明</td><td>未见</td><td><span class="pill warn">⚠️ 建议</span></td><td>线上拉取即可</td></tr>
+    </tbody>
+  </table>
+  <div class="callout red">🛂 清单外必备：<strong>英文逐日行程单</strong>（同目录 Markdown 第 7 节）、<strong>9 晚酒店预订单 + 1 份卧铺订单</strong>、机票预订单、Cover Letter。<strong>出签前不要付不可退改机票款。</strong>签证费 £135、审理约 3 周。</div>
+  <div class="callout green">📝 申请表：<b>抵达 2027-02-03 / 离境 2027-02-13 / 11 天 10 晚 / 入境口岸 LGW</b>。住宿四段 —— <b>York 3 Feb（1）· Edinburgh 4–6 Feb（3）· Caledonian Sleeper 7 Feb（1）· London 8–12 Feb（5）</b>。卧铺填 <code>Caledonian Sleeper, Edinburgh Waverley Station, EH1 1BB</code>。</div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>倒推时间表（今天 11/28 · 距出发 67 天）</h2>
+  <p class="sub">所有票都已开卖，<b>没有一项需要等放票</b>；补材料只剩 2 天到 11/30 这个常规节点。</p>
+  <table>
+    <thead><tr><th style="width:168px">真实日期</th><th>动作</th><th style="width:82px">紧急度</th></tr></thead>
+    <tbody>
+      <tr><td><b>2026-11-28 ～ 11-30</b></td><td>补齐 5 项材料；出 <b>9 晚</b>可免费取消酒店预订单</td><td><span class="pill miss">🔴 立刻</span></td></tr>
+      <tr><td><b>2026-11-28 ～ 12-05</b></td><td><b>卧铺改订 2/7</b>（若已订 2/12 先退）；下单 2/3 KX→约克、2/4 约克→爱丁堡</td><td><span class="pill miss">🔴 本周</span></td></tr>
+      <tr><td>2026-12 上旬</td><td>锁 2/9 巴斯、2/11 牛津往返</td><td><span class="pill warn">🟠 顺手</span></td></tr>
+      <tr><td><b>2026-12-01 ～ 12-15</b></td><td>在线填表、缴 £135、预约并完成生物识别</td><td><span class="pill miss">🔴 建议</span></td></tr>
+      <tr><td>2026-12-16 ～ 12-31</td><td>⚠️ 圣诞假期，审理可能放缓，尽量别拖到这段</td><td><span class="pill warn">🟡 避开</span></td></tr>
+      <tr><td>2027-01-31</td><td><b>卧铺 7 天全退截止线</b>，此前可无损取消</td><td><span class="pill rec">记一笔</span></td></tr>
+      <tr><td>2027-01 中下旬</td><td>出签后确认机票、酒店、景点冬季时段；查 2/7 卧铺与 2/3 铁路公告</td><td><span class="pill rec">常规</span></td></tr>
+      <tr><td><b>2027-02-05 起</b></td><td>国内春节放假 9 天，需国内机构办的补件须在此前收尾</td><td><span class="pill miss">🔴 硬截止</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout">顺序铁律：行程单 → 可免费取消酒店预订单 + 卧铺订单 → 递签 → 出签 → 不可退改付款。</div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>预算（11 天 10 晚）与待确认</h2>
+  <p class="sub">英镑按 £1 ≈ ¥9.3。与上一版总量基本不变：伦敦少 1 晚 ↔ 爱丁堡多 1 晚，火车段数相同。</p>
+  <div class="brow"><div>住宿 9 晚 + 卧铺</div><div class="btrack"><i style="width:100%"></i></div><div class="bval">¥7.1k–11.7k</div></div>
+  <div class="brow"><div>城际 + 日游火车</div><div class="btrack"><i style="width:14%"></i></div><div class="bval">¥0.85k–1.5k</div></div>
+  <div class="brow"><div>市内 + 机场 + 寄存</div><div class="btrack"><i style="width:15%"></i></div><div class="bval">¥1.2k–1.8k</div></div>
+  <div class="brow"><div>餐饮 11 天</div><div class="btrack"><i style="width:41%"></i></div><div class="bval">¥3.1k–4.6k</div></div>
+  <div class="brow"><div>门票 / 演出</div><div class="btrack"><i style="width:21%"></i></div><div class="bval">¥1.4k–2.3k</div></div>
+  <div class="brow"><div>保险 / 机动</div><div class="btrack"><i style="width:17%"></i></div><div class="bval">¥1.2k–2.0k</div></div>
+  <div class="total"><span>合计约 £1,590–2,570</span><span>≈ ¥1.5–2.4 万 ／ 预算 ¥3 万，余 ¥0.6–1.5 万</span></div>
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <p class="sub" style="margin-bottom:8px">待你拍板 3 项</p>
+      <ul>
+        <li>① 住宿档次与伦敦区域（建议 King's Cross / Bloomsbury）</li>
+        <li>② 卧铺房型：<b>Classic Solo £135 起</b>（默认）／ Club Solo £175 起</li>
+        <li>③ 云端那版攻略正文是否贴来合并去重</li>
+      </ul>
+    </div>
+    <div>
+      <p class="sub" style="margin-bottom:8px">已定稿，无需再确认</p>
+      <ul>
+        <li>✅ 日期、航班、进出机场</li>
+        <li>✅ <b>动线顺序：约克前置 + 伦敦收尾</b></li>
+        <li>✅ 卧铺位置：<b>2/7 周日夜</b></li>
+        <li>✅ 10 晚：约克 1 / 爱丁堡 3 / 卧铺 1 / 伦敦 5</li>
+      </ul>
+      <div class="callout red">⚠️ 云端会话正文仍未同步到本机，本页为<strong>接续重建版 v6</strong>。</div>
+    </div>
+  </div>
+</section>
+
+<footer>英国自由行 · 2027-02-03～02-13 定稿行程速览 <b>v6</b>（约克前置 · 伦敦收尾 · 2026-11-28 更新，距出发 67 天）｜ 数据来源：用户航班时刻、桌面签证材料、国务院办公厅 2027 年放假通知、联网核实的 Thameslink / LNER / Caledonian Sleeper / 机场交通 / gov.uk 口径 ｜ 详细版与英文递签行程单见同目录 Markdown ｜ v1～v5 备份于 _backup/</footer>
+</div>
+</body>
+</html>

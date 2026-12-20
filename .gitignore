@@ -1,0 +1,10 @@
+# WorkBuddy project data (DO NOT commit)
+.workbuddy/
+
+# macOS
+.DS_Store
+
+# Temp/cache files
+tmp/
+*.tmp
+*.log
